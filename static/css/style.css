@@ -70,6 +70,13 @@ body {
     gap: 20px;
 }
 
+.top-left-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 2000;
+}
+
 /* עיצוב כפתורים כללי (HOME, CONTACT) */
 .button {
     display: inline-block;
@@ -1007,17 +1014,74 @@ h1 {
     }
     
     .nav-container { top: 10px; left: 10px; gap: 10px; }
-    .top-controls { top: 10px; right: 10px; gap: 10px; }
+    .top-left-button { top: 10px; left: 10px; }
+    .top-controls { top: 10px; right: 10px; gap: 8px; }
     
     .button {
         font-size: clamp(0.9rem, 4vw, 1.3rem);
         padding: 8px 16px;
     }
 
+    #channel-display,
+    .retro-tv-btn {
+        width: 84px;
+    }
+
+    #channel-display {
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+    }
+
+    .retro-tv-btn {
+        height: 34px;
+        font-size: 0.75rem;
+    }
+
     .header h1 { font-size: clamp(1rem, 5vw, 1.5rem); }
     .image1, .image2 { width: 100px; }
     .image1 { top: 30%; left: 60%; }
     .image2 { top: 60%; left: 50%; }
+
+    .home-container {
+        padding: 90px 14px 30px;
+        height: 100dvh;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+    .typewriter {
+        width: 100%;
+    }
+
+    .typewriter h1 {
+        white-space: normal;
+        border-right: none;
+        width: 100%;
+        animation: none;
+        letter-spacing: 0.04em;
+        line-height: 1.45;
+        font-size: clamp(1rem, 6vw, 1.35rem);
+    }
+
+    .home-nav {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        margin-top: 28px;
+    }
+
+    .main-btn {
+        width: min(100%, 320px);
+        text-align: center;
+        font-size: 1rem;
+        padding: 12px 20px;
+    }
+
+    .tech-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -1025,6 +1089,34 @@ h1 {
     h1 { font-size: clamp(0.9rem, 5vw, 1.3rem); line-height: 1.8; }
     .button { font-size: clamp(0.8rem, 4.5vw, 1.1rem); padding: 6px 12px; }
     .image1, .image2 { width: 80px; }
+
+    .top-controls {
+        top: 8px;
+        right: 8px;
+        gap: 6px;
+    }
+
+    #channel-display,
+    .retro-tv-btn {
+        width: 72px;
+    }
+
+    #channel-display {
+        font-size: 0.95rem;
+    }
+
+    .retro-tv-btn {
+        height: 30px;
+        font-size: 0.68rem;
+    }
+
+    .home-container {
+        padding: 84px 10px 20px;
+    }
+
+    .typewriter h1 {
+        font-size: clamp(0.95rem, 5.5vw, 1.2rem);
+    }
 }
 
 @media (hover: none) and (pointer: coarse) {
