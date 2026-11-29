@@ -378,6 +378,44 @@ h1 {
     margin: 0 auto;
 }
 
+.office-projects-page {
+    min-height: 100vh;
+    overflow-y: auto;
+}
+
+.office-projects-page .projects-container {
+    padding-bottom: 120px;
+}
+
+.scroll-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 2200;
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #f0f0f0;
+    font-family: "Courier New", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+    animation: scrollHintPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes scrollHintPulse {
+    0%, 100% {
+        opacity: 0.45;
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        opacity: 0.95;
+        transform: translateX(-50%) translateY(-4px);
+    }
+}
+
 .section-title {
     font-family: 'Courier New', monospace;
     text-align: center;
@@ -1116,6 +1154,12 @@ h1 {
 
     .typewriter h1 {
         font-size: clamp(0.95rem, 5.5vw, 1.2rem);
+    }
+
+    .scroll-hint {
+        bottom: 10px;
+        font-size: 0.66rem;
+        letter-spacing: 0.05em;
     }
 }
 
