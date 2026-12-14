@@ -1,47 +1,34 @@
-<!DOCTYPE html>
-<html lang="he" dir="rtl">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HABITAT · Under Construction</title>
-    <link rel="stylesheet" href="static/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="HABITAT — an independent research project exploring information management for a lunar hospital.">
+<title>HABITAT / SHIMF Research</title>
+<link rel="stylesheet" href="static/css/style.css">
+<link rel="stylesheet" href="static/css/habitat-research.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
 </head>
-<body class="habitat-page">
-
-    <div id="channel-switch-effect"></div>
-
-    <div class="luna-nav">
-        <a href="projects.html" class="button">EXIT</a>
-    </div>
-
-    <img id="background-gif" src="static/images/static.gif" alt="" style="display: block;" />
-
-    <div class="habitat-building">
-        <div class="habitat-signal">
-            <span class="status-dot"></span>
-            CH HAB
-        </div>
-        <h1 class="luna-logo">HABITAT</h1>
-        <p class="habitat-building-text">
-            בבנייה
-            <span class="thinking-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-            </span>
-        </p>
-    </div>
-
-    <script>
-        document.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', function (e) {
-                if (this.hostname === window.location.hostname) {
-                    e.preventDefault();
-                    const href = this.getAttribute('href');
-                    const effect = document.getElementById('channel-switch-effect');
-                    effect.style.opacity = '1';
-                    setTimeout(() => { window.location.href = href; }, 300);
-                }
-            });
-        });
-    </script>
-</body>
-</html>
+<body class="habitat-page research-page">
+<div id="channel-switch-effect" aria-hidden="true"></div>
+<main class="research-shell">
+<header class="research-bar"><a href="projects.html" class="research-exit" id="research-exit">[ EXIT ]</a><span class="research-channel"><span class="status-dot"></span> CH HAB / RESEARCH TRANSMISSION</span><span>REV 01 / WIP</span></header>
+<section class="research-hero" aria-labelledby="project-title">
+<div class="hero-copy"><span class="research-kicker">PRIVATE PROJECT / SPACE ARCHITECTURE</span><h1 id="project-title">HABITAT<span class="hero-cursor">_</span></h1><p class="hero-sub">LUNAR HOSPITAL<br>INFORMATION SYSTEMS</p><p class="research-intro">How can the physical architecture of a lunar habitat remain traceable to its engineering requirements as a spacecraft changes configuration?</p><p class="research-byline">SHLOMI VAKNIN / BIM &amp; DIGITAL ENGINEERING RESEARCH</p><div class="research-actions"><a class="research-button" href="#model">EXPLORE MODEL ↓</a><a class="research-button secondary" href="#framework">SHIMF / METHOD</a></div></div>
+<figure class="hero-visual"><img src="static/images/luna-habitat-concept.jpg" alt="Existing lunar habitat concept illustration" decoding="async"><figcaption>FIG. 01 / CONCEPT ILLUSTRATION FROM EXISTING PORTFOLIO — NOT VALIDATED DESIGN</figcaption></figure>
+</section>
+<nav class="research-nav" aria-label="Research sections"><a href="#brief">01 / BRIEF</a><a href="#model">02 / MODEL</a><a href="#framework">03 / FRAMEWORK</a><a href="#experiment">04 / EXPERIMENT</a><a href="#archive">05 / ARCHIVE</a></nav>
+<section id="brief" class="research-section"><div class="section-index">01 / RESEARCH BRIEF</div><h2>FROM SPACECRAFT<br>TO HABITABLE INFRASTRUCTURE</h2><div class="research-columns"><p>Inspired by the conceptual Starship HLS lunar-base conversion proposed by Monat et al., this independent case study explores the adaptation of the methane-tank region into a lunar medical facility. The architectural concept is a vehicle for studying information continuity, not an approved flight or clinical design.</p><p>SHIMF (Space Habitat Information Management Framework) investigates how BIM, systems engineering, configuration management and digital engineering can exchange identities, dependencies and evidence throughout conversion, operation and maintenance. It is a proposed integration layer, not a replacement for existing disciplines.</p></div><div class="research-stats"><div><strong>01</strong><span>EXPORTED HULL</span></div><div><strong>35</strong><span>FRAMING PROXIES</span></div><div><strong>03</strong><span>IFC STOREYS</span></div><div><strong>~50 m</strong><span>MODEL SHELL LENGTH</span></div></div><p class="research-note">Counts and approximate length refer to the 11 November 2026 IFC2X3 research export, not to verified SpaceX specifications.</p></section>
+<section id="model" class="research-section"><div class="section-index">02 / SPATIAL INTERFACE</div><h2>THE MODEL / 3D</h2><p>Explore a reduced spatial preview derived from the research IFC shell. Open a local IFC file for its complete exported geometry and element inspection.</p>
+<div class="research-model-grid"><div class="research-panel"><div class="research-panel-title"><span>CH HAB / MODEL VIEWER</span><span id="model-mode">IFC-DERIVED PREVIEW</span></div><div id="research-viewer" aria-label="Interactive 3D model"><p id="viewer-fallback">Loading spatial viewer…</p></div><div class="research-toolbar"><button id="view-reset" type="button">RESET</button><button id="view-hull" type="button" aria-pressed="true">HULL ON</button><button id="view-section" type="button" aria-pressed="false">SECTION OFF</button><label>POSITION <input type="range" id="section-position" min="0" max="100" value="50" disabled></label><button id="view-snapshot" type="button">SAVE VIEW</button></div><p class="research-note model-hint">Drag to orbit · Scroll/pinch to zoom · Click geometry to inspect</p></div>
+<aside class="research-panel inspector"><div class="research-panel-title">MODEL / INSPECTOR</div><div class="inspector-body"><p class="research-kicker">SOURCE</p><p id="model-source">Quantized sample of exported shell vertices + illustrative envelope.</p><label class="research-button file-button" for="ifc-file">OPEN LOCAL IFC<input id="ifc-file" type="file" accept=".ifc"></label><p class="research-note">File is processed in this browser; no upload to this site. Viewer libraries are fetched from a CDN.</p><p id="model-status" role="status" aria-live="polite">Preparing preview…</p><button class="research-button secondary" type="button" id="restore-preview">RESTORE PREVIEW</button><hr><p class="research-kicker">SELECTED ELEMENT</p><dl id="element-details"><dt>TYPE</dt><dd>Shell preview</dd><dt>STATUS</dt><dd>Research geometry / not engineering-verified</dd></dl></div></aside></div>
+<p class="research-note">The lightweight preview is not the complete BIM model. The local IFC view depends on the selected export and WebGL/WASM support; no private IFC source or project metadata is hosted here.</p></section>
+<section id="framework" class="research-section"><div class="section-index">03 / INFORMATION ARCHITECTURE</div><h2>SHIMF / DIGITAL THREAD</h2><p>A shared identity and relationship layer connecting specialist models across their lifecycle.</p><div class="thread-grid"><article><span>01 / WHY</span><h3>Requirement</h3><p>Provenance, rationale, verification and applicability.</p></article><article><span>02 / WHAT</span><h3>System</h3><p>Functions, dependencies and interfaces.</p></article><article><span>03 / WHERE</span><h3>Space / Asset</h3><p>BIM identity, geometry and spatial context.</p></article><article><span>04 / WHEN</span><h3>Configuration</h3><p>Baseline, change, human/robotic task and state.</p></article><article><span>05 / EVIDENCE</span><h3>Verification</h3><p>Record evidence, unresolved assumptions and review.</p></article><article><span>06 / LIFECYCLE</span><h3>Operation</h3><p>Maintenance, inspection and information continuity.</p></article></div><div class="research-callout"><strong>CORE RESEARCH QUESTION</strong><p>Can explicit spatial identities and relationships help identify affected systems and requirements during habitat reconfiguration, without replacing established systems-engineering tools?</p></div></section>
+<section id="experiment" class="research-section"><div class="section-index">04 / PROOF OF CONCEPT</div><h2>CHANGE IMPACT / TRACEABILITY</h2><p>Illustrative dependency graph for a proposed penetration in a pressure shell. This is a rule-based demonstrator, not a structural, clinical or atmospheric simulation.</p><div class="experiment-grid"><div class="research-panel"><div class="research-panel-title">CHANGE REQUEST / CR-001</div><div class="inspector-body"><p>Proposed new service opening in the adapted shell.</p><button id="run-impact" class="research-button" type="button">TRACE POTENTIAL IMPACT</button> <button id="reset-impact" class="research-button secondary" type="button">RESET</button><p id="impact-status" role="status">Baseline — no change applied.</p><p class="research-note">All links below are illustrative research assumptions and require expert review.</p></div></div><div class="impact-nodes" aria-label="Illustrative dependencies"><article data-impact="direct"><span>ASSET / CH4-HULL-001</span><strong>Pressure boundary</strong><small>Proposed direct change</small></article><article data-impact="review"><span>REQUIREMENT / ATM-001</span><strong>Atmosphere containment</strong><small>Hypothetical requirement</small></article><article data-impact="review"><span>SYSTEM / STRUCTURE</span><strong>Structural continuity</strong><small>Review required</small></article><article data-impact="review"><span>INTERFACE / ECLSS</span><strong>Service routing &amp; sealing</strong><small>Review required</small></article><article data-impact="review"><span>VERIFICATION</span><strong>Evidence &amp; approval</strong><small>No verification performed</small></article></div></div></section>
+<section id="archive" class="research-section"><div class="section-index">05 / RESEARCH ARCHIVE</div><h2>CONFIGURATION / DEVELOPMENT</h2><div class="research-columns"><div><h3>Conceptual medical program</h3><p>Candidate zones include entry and dust control, triage, treatment, recovery and technical support. Two internal levels are being explored; capacities, clearance and life-support performance remain undefined.</p><h3>Case study stages</h3><ol class="research-stages"><li>Deployment</li><li>Horizontal inversion</li><li>Internal configuration</li><li>External configuration</li></ol><p class="research-note">Stages adapted from the case-study paper, not a mission schedule.</p></div><div><h3>Research status</h3><p>Conceptual framework and BIM proof of concept are in development. Next steps include formalizing the information schema, validating relationships with domain experts and comparing change-impact identification across workflows.</p><h3>Reference / context</h3><p>Monat, S. et al. <cite>From Spacecraft to Space Habitat: A conceptual study of using the Starship HLS as a Permanent Habitable Lunar Base.</cite> Case-study manuscript. No claim of endorsement, collaboration status or engineering certification is made by this portfolio.</p><p class="research-note">Independent research by Shlomi Vaknin. Unverified assumptions are explicitly separated from exported model geometry.</p></div></div></section>
+<footer class="research-footer"><span>CH HAB / END OF TRANSMISSION</span><a href="#project-title">BACK TO TOP ↑</a></footer>
+</main>
+<noscript>JavaScript is required for the interactive viewer and dependency demonstration.</noscript>
+<script src="static/js/habitat-research.js" defer></script>
+<script type="module" src="static/js/habitat-model-viewer.js"></script>
+</body></html>

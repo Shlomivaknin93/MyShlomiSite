@@ -1,0 +1,59 @@
+/* Scoped to HABITAT research only; preserves the portfolio's existing CRT channel identity. */
+.research-page{background:#060708;color:#ededed;font-family:Arial,sans-serif;height:auto;min-height:100vh;overflow-x:hidden;line-height:1.65}
+.research-page *{box-sizing:border-box}
+.research-page a{color:inherit}
+.research-shell{max-width:1340px;margin:auto;padding:24px clamp(16px,4vw,56px) 0}
+.research-bar,.research-footer{font:12px/1.5 'Courier New',monospace;letter-spacing:.09em;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #414141;padding:12px 0;color:#a7a7a7}
+.research-channel{color:#00ff00;text-shadow:0 0 9px #007f00}.research-channel .status-dot{background:#00ff00;box-shadow:0 0 6px #00ff00;margin:0 6px 0 0}
+.research-exit,.research-footer a{text-decoration:none;color:#fff}
+.research-hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(20px,5vw,64px);align-items:center;min-height:530px;padding:64px 0 40px}
+.research-kicker,.section-index,.research-byline{font:12px/1.6 'Courier New',monospace;letter-spacing:.12em;color:lightcoral}
+.research-hero h1{font:clamp(2.8rem,8vw,7rem)/1 var(--font-main);text-align:left;letter-spacing:.015em;margin:18px 0;color:white;overflow-wrap:anywhere}
+.hero-cursor{color:lightcoral}.hero-sub{font:clamp(1.2rem,3vw,2.3rem)/1.2 'Courier New',monospace;letter-spacing:.06em;margin:0 0 20px;color:white}
+.research-intro{max-width:55ch;font-size:1.05rem;color:#d2d2d2}.research-byline{color:#aaa;margin:24px 0}
+.hero-visual{margin:0;border:2px solid white;box-shadow:8px 8px 0 #ffffff24;background:#111;position:relative}
+.hero-visual img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;filter:grayscale(.75)}
+.hero-visual figcaption{font:11px/1.5 'Courier New',monospace;padding:12px;border-top:1px solid white;color:#ccc}
+.research-actions,.research-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.research-button,.research-toolbar button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #eee;background:white;color:#080808!important;padding:11px 14px;font:bold 12px/1.4 'Courier New',monospace;text-decoration:none;cursor:pointer;min-height:40px}
+.research-button.secondary,.research-toolbar button{background:#080808;color:#eee!important;border-color:#777}.research-button:hover,.research-toolbar button:hover{background:lightcoral;color:black!important;border-color:lightcoral}
+.research-page :focus-visible{outline:2px solid lightcoral;outline-offset:4px}
+.research-nav{display:flex;flex-wrap:wrap;gap:10px 25px;padding:17px 0;border-top:1px solid #555;border-bottom:1px solid #555;font:12px/1.5 'Courier New',monospace}
+.research-nav a{text-decoration:none}.research-nav a:hover{color:lightcoral}
+.research-section{padding:58px 0;border-bottom:1px solid #414141;scroll-margin-top:12px}
+.research-section h2{font:clamp(1.65rem,3.4vw,2.8rem)/1.2 'Courier New',monospace;letter-spacing:-.025em;margin:10px 0 20px;color:white}
+.research-section h3{font:1.1rem/1.35 'Courier New',monospace;color:#eee}
+.research-section p{color:#c9c9c9;margin:0 0 16px;max-width:85ch}
+.research-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.research-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 10px}
+.research-stats div{border:1px solid #555;background:#101112;padding:18px 12px}
+.research-stats strong{display:block;font:clamp(1.7rem,4vw,2.7rem)/1.2 'Courier New',monospace;color:#fff}
+.research-stats span,.research-note{font:11px/1.6 'Courier New',monospace;color:#aaa!important}
+.research-model-grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(250px,1fr);gap:14px;margin:22px 0}
+.research-panel{min-width:0;border:2px solid white;background:#0a0b0d;box-shadow:5px 5px 0 #ffffff18}
+.research-panel-title{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eee;color:#080808;padding:10px 12px;font:bold 11px/1.4 'Courier New',monospace}
+#research-viewer{height:clamp(300px,45vw,520px);position:relative;background:#080a0e;overflow:hidden}
+#research-viewer canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#viewer-fallback{padding:20px}
+.research-toolbar{padding:10px;border-top:1px solid #444}
+.research-toolbar button[aria-pressed=true]{border-color:lightcoral;color:lightcoral!important}
+.research-toolbar label{font:10px 'Courier New',monospace;display:flex;align-items:center;gap:5px}.research-toolbar input{max-width:90px;accent-color:lightcoral}
+.model-hint{padding:0 12px;margin:0 0 10px!important}
+.inspector-body{padding:16px;overflow-wrap:anywhere}
+.inspector-body hr{border:0;border-top:1px solid #444;margin:20px 0}
+.inspector-body dl{margin:0;font:12px/1.5 'Courier New',monospace}
+.inspector-body dt{color:#aaa;font-size:10px;margin-top:12px}.inspector-body dd{margin:2px 0 0;color:#eee}
+.file-button{position:relative;margin-bottom:8px}.file-button input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.file-button:focus-within{outline:2px solid lightcoral;outline-offset:3px}
+#model-status,#impact-status{font:12px/1.5 'Courier New',monospace;color:#00ff00}
+.thread-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.thread-grid article,.impact-nodes article{background:#101112;border:1px solid #555;padding:16px;min-width:0}
+.thread-grid span,.impact-nodes span{font:11px/1.4 'Courier New',monospace;color:lightcoral;display:block}
+.thread-grid h3{margin:9px 0}.thread-grid p{font-size:.91rem;margin:0}
+.research-callout{border-left:3px solid lightcoral;padding:14px 18px;background:#151010;margin:20px 0 0}.research-callout strong{font:12px 'Courier New',monospace;color:lightcoral}.research-callout p{margin:8px 0 0}
+.experiment-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-top:20px}.impact-nodes{display:grid;gap:8px}
+.impact-nodes strong,.impact-nodes small{display:block}.impact-nodes small{color:#aaa}.impact-nodes .direct{border-color:#ff7878;background:#2b1717}.impact-nodes .review{border-color:#e8b866;background:#252017}.impact-nodes .direct span{color:#ff7878}.impact-nodes .review span{color:#e8b866}
+.research-stages{padding-left:20px;color:#ddd;font-family:'Courier New',monospace}
+.research-footer{border-bottom:0;padding:24px 0}
+@media(max-width:850px){.research-hero,.research-columns,.research-model-grid,.experiment-grid{grid-template-columns:1fr}.research-hero{min-height:0;padding-top:36px}.hero-visual img{aspect-ratio:16/10}.thread-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.research-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.thread-grid{grid-template-columns:1fr}.research-hero h1{font-size:2.8rem}.research-section{padding:38px 0}}
+@media(prefers-reduced-motion:reduce){#channel-switch-effect{transition:none}}
