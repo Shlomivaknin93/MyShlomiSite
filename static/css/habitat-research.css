@@ -57,3 +57,6 @@
 @media(max-width:850px){.research-hero,.research-columns,.research-model-grid,.experiment-grid{grid-template-columns:1fr}.research-hero{min-height:0;padding-top:36px}.hero-visual img{aspect-ratio:16/10}.thread-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.research-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.thread-grid{grid-template-columns:1fr}.research-hero h1{font-size:2.8rem}.research-section{padding:38px 0}}
 @media(prefers-reduced-motion:reduce){#channel-switch-effect{transition:none}}
+
+/* Visual studies */
+.concept-crop{position:relative;aspect-ratio:32/9;overflow:hidden;background:#090909}.concept-crop img,.hero-visual .concept-crop img{position:absolute;width:100%;height:200%;max-width:none;object-fit:fill;aspect-ratio:auto;filter:none;left:0}.concept-crop.exterior img{top:0}.concept-crop.interior img{top:-100%}.hero-visual .concept-crop{aspect-ratio:32/9}.concept-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}.concept-gallery figure{margin:0;border:2px solid white;background:#101112;box-shadow:5px 5px 0 #ffffff18}.concept-gallery figcaption{font:11px/1.5 'Courier New',monospace;color:#ccc;padding:12px;border-top:1px solid white}@media(max-width:850px){.concept-gallery{grid-template-columns:1fr}}

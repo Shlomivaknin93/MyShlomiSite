@@ -1,5 +1,7 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+// A failed CDN load must not leave an indefinite loading message.
+async function startViewer(){
+const THREE=await import('three');
+const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
 
 const el=id=>document.getElementById(id);
 const status=message=>{el('model-status').textContent=message;};
@@ -32,7 +34,7 @@ async function loadIFC(file){if(loading)return;loading=true;el('ifc-file').disab
   try{const bytes=new Uint8Array(await file.arrayBuffer());if(!ifcModule){ifcModule=await import('https://cdn.jsdelivr.net/npm/web-ifc@0.0.68/web-ifc-api.js');api=new ifcModule.IfcAPI();api.SetWasmPath('https://cdn.jsdelivr.net/npm/web-ifc@0.0.68/',true);await api.Init();}
     clear();hullVisible=true;section=false;modelID=api.OpenModel(bytes,{COORDINATE_TO_ORIGIN:true});let count=0;
     api.StreamAllMeshes(modelID,flat=>{let line;try{line=api.GetLine(modelID,flat.expressID,false);}catch{}
-      const name=line?.Name?.value||'IFC element';const type=line?api.GetNameFromTypeCode(line.type):'IFC element';const isHull=/STARSHIP_BODY/i.test(name)||type==='IFCWALL'||type==='IFCWALLSTANDARDCASE';
+      const name=line?.Name?.value||'IFC element';const type=line?(typeof api.GetNameFromTypeCode==='function'?api.GetNameFromTypeCode(line.type):('IFC TYPE '+line.type)):'IFC element';const isHull=/STARSHIP_BODY/i.test(name);
       for(let i=0;i<flat.geometries.size();i++){const pg=flat.geometries.get(i);const geom=api.GetGeometry(modelID,pg.geometryExpressID);
         try{const v=api.GetVertexArray(geom.GetVertexData(),geom.GetVertexDataSize());const idx=api.GetIndexArray(geom.GetIndexData(),geom.GetIndexDataSize());if(!v.length||!idx.length)continue;const pos=new Float32Array(v.length/2),norm=new Float32Array(v.length/2);for(let j=0,k=0;j<v.length;j+=6,k+=3){pos.set(v.subarray(j,j+3),k);norm.set(v.subarray(j+3,j+6),k);}
           const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(norm,3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(idx),1));const c=pg.color;const m=addMaterial(new THREE.MeshStandardMaterial({color:new THREE.Color(c.x,c.y,c.z),side:THREE.DoubleSide,roughness:.6,transparent:c.w<.99,opacity:Math.max(.05,c.w),depthWrite:c.w>=.99}));const mesh=new THREE.Mesh(g,m);mesh.applyMatrix4(new THREE.Matrix4().fromArray(pg.flatTransformation));mesh.userData={label:name,type,id:flat.expressID,globalId:line?.GlobalId?.value};root.add(mesh);if(isHull)hullList.push(mesh);count++;
@@ -54,3 +56,6 @@ try{
   renderer.domElement.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY];});renderer.domElement.addEventListener('pointerup',e=>{if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)return;const rect=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);const hit=ray.intersectObject(root,true).find(h=>visible(h.object)&&(!section||plane.distanceToPoint(h.point)>=0));if(!hit)return;const d=hit.object.userData;const entries=[['ELEMENT',d.label||'Geometry'],['TYPE',d.type||'Reduced preview'],['STATUS','Not engineering-verified']];if(d.id!==undefined)entries.push(['EXPRESS ID',d.id]);if(d.globalId)entries.push(['IFC GLOBAL ID',d.globalId]);detail(entries);});
   renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
 }catch(error){console.error(error);host.replaceChildren(fallback);fallback.textContent='3D viewer unavailable in this browser.';status('WebGL unavailable. Research content remains accessible.');}
+
+}
+startViewer().catch(error=>{console.error(error);const host=document.getElementById('research-viewer');host.replaceChildren();const p=document.createElement('p');p.id='viewer-fallback';p.textContent='The 3D libraries could not be loaded. Please check your connection and reload.';host.append(p);document.getElementById('model-status').textContent='3D unavailable / library load failed.';['view-reset','view-hull','view-section','section-position','view-snapshot','ifc-file','restore-preview'].forEach(id=>{document.getElementById(id).disabled=true;});});
